@@ -1,5 +1,6 @@
-// Shows the parts of the welcome page that depend on the browser: the
-// screenshot of the permission prompt and the help for private windows.
+// Shows the parts of the welcome page that depend on the browser or on the
+// setting: the screenshot of the permission prompt and the help for private
+// windows. The private window help shows only while SoundCloud is enabled.
 
 (() => {
   "use strict";
@@ -25,6 +26,12 @@
       ? "Private windows: allowed ✓"
       : "Private windows: not allowed";
   }
+  async function showPrivateSection() {
+    document.getElementById("private").hidden = !(await SoundCloudSetting.isOn());
+  }
+  SoundCloudSetting.onChange(showPrivateSection);
+  showPrivateSection();
+
   window.addEventListener("focus", showPrivateState);
   showPrivateState();
 })();

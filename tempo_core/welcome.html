@@ -14,6 +14,9 @@
   #soundcloud { display: block; width: 100%; margin: 20px 0 8px; padding: 18px; font-size: 20px; font-weight: 700; background: #f2a03d; border-color: #f2a03d; color: #1c1b1a; }
   #soundcloud:disabled { cursor: default; background: #2c2a26; border-color: #50473f; color: #f4f0e7; }
   [hidden] { display: none !important; }
+  figure { margin: 16px 0 24px; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #50473f; border-radius: 4px; }
+  figcaption { margin-top: 6px; font-size: 14px; color: #a9a39a; }
   img.prompt { display: block; max-width: 100%; margin-top: 12px; border: 1px solid #50473f; }
 </style>
 </head>
@@ -21,7 +24,12 @@
 <main>
   <img src="welcome/tile.png" alt="The tempo fader with BPM display, range button and MT button" width="440" height="280" style="max-width: 100%; height: auto;">
   <h1>Deezcuts Tempo Slider</h1>
-  <p>A DJ-style tempo fader for the player at the bottom of the page. It works on <a href="https://deezcuts.io" target="_blank" rel="noopener">deezcuts.io</a>.</p>
+
+  <h2>What is DeezCuts?</h2>
+  <p>DJ, producer, or just love finding great music? <a href="https://deezcuts.io" target="_blank" rel="noopener">deezcuts.io</a> takes your SoundCloud experience to the next level.</p>
+  <p>The tempo fader gives DeezCuts one more tool. And you can have the same fader on SoundCloud too.</p>
+
+  <h2>The tempo fader</h2>
   <ul>
     <li>Drag the fader to make the track slower or faster. Hold Shift to move slowly.</li>
     <li>Select the range with the range button: ±6, ±10, ±16 or WIDE.</li>
@@ -40,6 +48,7 @@
   <img class="prompt" id="prompt-image" alt="The permission prompt of the browser" hidden>
   <p><a href="https://soundcloud.com" target="_blank" rel="noopener">Open SoundCloud</a></p>
 
+  <section id="private" hidden>
   <h2>Private windows (optional)</h2>
   <p>The browser does not run extensions in private windows until you permit it.</p>
   <p id="private-state" role="status"></p>
@@ -48,8 +57,19 @@
     <p>Then set <b>Allow in Incognito</b> to on.</p>
   </div>
   <p id="private-firefox" hidden>Enter <code>about:addons</code> in the address bar. Click <b>Deezcuts Tempo Slider</b>. At <b>Run in Private Windows</b>, select <b>Allow</b>.</p>
+  </section>
 
   <p>To change this later, click the extension icon in the toolbar. The icon can be behind the puzzle-piece button.</p>
+
+  <h2>How it works on DeezCuts</h2>
+  <figure>
+    <a href="welcome/deezcuts-footer-player.jpg" target="_blank"><img src="welcome/deezcuts-footer-player.jpg" alt="A DeezCuts collection with the tempo fader in the player at the bottom" width="1280" height="800"></a>
+    <figcaption>In the player at the bottom, while you browse your collection.</figcaption>
+  </figure>
+  <figure>
+    <a href="welcome/deezcuts-large-player.jpg" target="_blank"><img src="welcome/deezcuts-large-player.jpg" alt="The DeezCuts curate view with the vertical tempo fader" width="1280" height="800"></a>
+    <figcaption>In the large player, while you curate.</figcaption>
+  </figure>
 </main>
 <script src="setting.js"></script>
 <script src="popup.js"></script>

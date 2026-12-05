@@ -32,6 +32,8 @@ const EXTRA_FILES = [
   "welcome.html",
   "welcome.js",
   "welcome/tile.png",
+  "welcome/deezcuts-footer-player.jpg",
+  "welcome/deezcuts-large-player.jpg",
   "soundcloud_controller.js",
 ];
 // Screenshots of the permission prompt for the welcome page. Optional.
