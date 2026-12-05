@@ -1,10 +1,13 @@
 # Deezcuts Tempo Slider
 
 A browser extension for Chrome-based browsers and Firefox. It adds a
-DJ-style tempo fader to the players on deezcuts.io. deezcuts.io plays tracks
+DJ-style tempo fader to the players on deezcuts.io and, optionally, to
+soundcloud.com. deezcuts.io plays tracks
 through SoundCloud embed widgets (the `w.soundcloud.com/player` iframe), and
 the extension changes the playback speed in these widgets. The extension
-works only on deezcuts.io. It is not affiliated with SoundCloud.
+works on deezcuts.io. Optionally, it also works on soundcloud.com (see
+"soundcloud.com" below). It is not affiliated with SoundCloud. The changes of
+each version are in `CHANGELOG.md`.
 
 ## How it works
 
@@ -106,8 +109,28 @@ changes.
   this: the track plays, but the console shows no
   `[tempo-slider] found media element` line in the widget frame. Check this
   first when you test.
-- The extension works only on deezcuts.io.
+- On soundcloud.com, the BPM is unknown.
 - The tempo goes back to 0 % when the page loads again.
+
+## soundcloud.com
+
+The setting "Tempo fader on soundcloud.com" is in the extension menu and on
+the welcome page. The default is off. The setting is the optional permission
+for soundcloud.com. When it is off, the extension runs no code there.
+
+| File | Function |
+|---|---|
+| `setting.js` | Reads and changes the setting. |
+| `background.js` | Registers the SoundCloud scripts while the setting is on. Opens the welcome page. |
+| `soundcloud_controller.js` | Puts the fader into the footer player. soundcloud.com plays audio in the page, so this script talks directly to `main_world.js`. |
+| `welcome.html`, `popup.html` | Welcome page and extension menu. |
+
+The welcome page shows a screenshot of the permission prompt if the file
+`tempo_core/welcome/prompt-chrome.png` or `prompt-firefox.png` exists.
+
+Test after an install: enable the setting, reload soundcloud.com, play a
+track, move the fader, go to the next track. Then disable the setting, reload,
+and make sure that the fader is gone.
 
 ## Icons
 
@@ -263,7 +286,8 @@ Microsoft charges no registration fee. You can upload the same ZIP file there.
    - small promo tile (440×280 px) and marquee (1400×560 px, optional):
      the PNG files in `store/promo/`.
 4. Complete the "Privacy practices" tab: single purpose, a justification for
-   the host access, "no remote code", and the data usage ("Website content"
+   the host access, "no remote code", the justifications for `scripting` and the optional access
+   to soundcloud.com, and the data usage ("Website content"
    only). Use the privacy policy URL of `PRIVACY.md` on GitHub.
 5. Submit for review. Review usually takes a few days. It can take up to a
    few weeks.
@@ -305,5 +329,5 @@ The code is under the MIT license. See `LICENSE`.
 intellectual property of Zintec GmbH, Switzerland. The DeezCuts logo is
 © 2026 Zintec GmbH, Switzerland. All rights reserved. The MIT license does not
 give rights to these names or to the logo. The logo is in `icons-src/`,
-`tempo_core/icons/` and `store/promo/`. Do not use the names or the logo for
+`tempo_core/icons/`, `tempo_core/welcome/` and `store/promo/`. Do not use the names or the logo for
 other products without written permission from Zintec GmbH.

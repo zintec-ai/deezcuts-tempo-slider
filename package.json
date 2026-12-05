@@ -1,8 +1,8 @@
 {
   "name": "deezcuts-tempo-slider",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
-  "description": "Browser extension (Chrome and Firefox) that adds a DJ-style tempo fader to the deezcuts.io players.",
+  "description": "Browser extension (Chrome and Firefox) that adds a DJ-style tempo fader to the deezcuts.io players and, optionally, to soundcloud.com.",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",

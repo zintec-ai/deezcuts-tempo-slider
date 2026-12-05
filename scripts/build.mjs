@@ -7,7 +7,7 @@
 // shared code must be copied.
 // Run: npm run build              (all browsers)
 //      npm run build -- firefox   (one browser)
-import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, rmSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const BROWSERS = ["chrome", "firefox"];
 const root = new URL("../", import.meta.url);
@@ -23,10 +23,29 @@ if (unknown.length > 0) {
 const { version } = readJson("package.json");
 const base = readJson("tempo_core/manifest.base.json");
 
-// The files that the manifest uses: content scripts and icons.
+// Files that filesOf() does not find in the manifest: background.js, popup.js,
+// and the scripts that background.js registers at run time.
+const EXTRA_FILES = [
+  "background.js",
+  "setting.js",
+  "popup.js",
+  "welcome.html",
+  "welcome.js",
+  "welcome/tile.png",
+  "soundcloud_controller.js",
+];
+// Screenshots of the permission prompt for the welcome page. Optional.
+const OPTIONAL_FILES = ["welcome/prompt-chrome.png", "welcome/prompt-firefox.png"];
+
+// The files that the extension uses: content scripts, popup and icons.
 function filesOf(manifest) {
   const files = new Set(Object.values(manifest.icons ?? {}));
   for (const cs of manifest.content_scripts ?? []) for (const js of cs.js ?? []) files.add(js);
+  if (manifest.action?.default_popup) files.add(manifest.action.default_popup);
+  for (const file of EXTRA_FILES) files.add(file);
+  for (const file of OPTIONAL_FILES) {
+    if (existsSync(new URL(`tempo_core/${file}`, root))) files.add(file);
+  }
   return [...files];
 }
 

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Deezcuts Tempo Slider</title>
+<style>
+  body { margin: 0; background: #1c1b1a; color: #f4f0e7; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 24px; }
+  h1 { font-size: 28px; margin: 16px 0 8px; }
+  h2 { font-size: 20px; margin: 40px 0 8px; }
+  a { color: #f2a03d; }
+  button { font: inherit; cursor: pointer; border-radius: 4px; border: 1px solid #50473f; background: #2c2a26; color: inherit; padding: 8px 16px; }
+  #soundcloud { display: block; width: 100%; margin: 20px 0 8px; padding: 18px; font-size: 20px; font-weight: 700; background: #f2a03d; border-color: #f2a03d; color: #1c1b1a; }
+  #soundcloud:disabled { cursor: default; background: #2c2a26; border-color: #50473f; color: #f4f0e7; }
+  [hidden] { display: none !important; }
+  img.prompt { display: block; max-width: 100%; margin-top: 12px; border: 1px solid #50473f; }
+</style>
+</head>
+<body>
+<main>
+  <img src="welcome/tile.png" alt="The tempo fader with BPM display, range button and MT button" width="440" height="280" style="max-width: 100%; height: auto;">
+  <h1>Deezcuts Tempo Slider</h1>
+  <p>A DJ-style tempo fader for the player at the bottom of the page. It works on <a href="https://deezcuts.io" target="_blank" rel="noopener">deezcuts.io</a>.</p>
+  <ul>
+    <li>Drag the fader to make the track slower or faster. Hold Shift to move slowly.</li>
+    <li>Select the range with the range button: ±6, ±10, ±16 or WIDE.</li>
+    <li><b>MT</b> (Master Tempo) keeps the key.</li>
+    <li>Double-click the fader to go back to 0 %.</li>
+    <li>The BPM shows when the site supplies it.</li>
+  </ul>
+
+  <h2>It also works on SoundCloud</h2>
+  <p>You can add the fader to the player on soundcloud.com. The BPM does not show there. The extension collects no data.</p>
+  <button type="button" id="soundcloud" disabled>Enable on SoundCloud</button>
+  <p id="status" role="status"></p>
+  <button type="button" id="reload" hidden>Reload SoundCloud tabs</button>
+
+  <p>Your browser then asks for permission to access soundcloud.com. Click <b>Allow</b> in that box.</p>
+  <img class="prompt" id="prompt-image" alt="The permission prompt of the browser" hidden>
+  <p><a href="https://soundcloud.com" target="_blank" rel="noopener">Open SoundCloud</a></p>
+
+  <h2>Private windows (optional)</h2>
+  <p>The browser does not run extensions in private windows until you permit it.</p>
+  <p id="private-state" role="status"></p>
+  <div id="private-chrome" hidden>
+    <button type="button" id="private-open">Open the extension settings</button>
+    <p>Then set <b>Allow in Incognito</b> to on.</p>
+  </div>
+  <p id="private-firefox" hidden>Enter <code>about:addons</code> in the address bar. Click <b>Deezcuts Tempo Slider</b>. At <b>Run in Private Windows</b>, select <b>Allow</b>.</p>
+
+  <p>To change this later, click the extension icon in the toolbar. The icon can be behind the puzzle-piece button.</p>
+</main>
+<script src="setting.js"></script>
+<script src="popup.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

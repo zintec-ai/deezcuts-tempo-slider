@@ -1,4 +1,5 @@
 {
+  "background": { "scripts": ["setting.js", "background.js"] },
   "browser_specific_settings": {
     "gecko": {
       "id": "tempo-slider@deezcuts.io",

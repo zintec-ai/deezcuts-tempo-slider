@@ -1,13 +1,18 @@
 {
   "manifest_version": 3,
   "name": "Deezcuts Tempo Slider",
-  "description": "DJ-style tempo fader for the deezcuts.io players: live BPM, ±6/±10/±16/WIDE ranges, and key lock (Master Tempo).",
+  "description": "DJ-style tempo fader for deezcuts.io, and optionally soundcloud.com: BPM, tempo ranges and key lock (Master Tempo).",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["scripting"],
+  "optional_host_permissions": ["https://soundcloud.com/*"],
   "content_scripts": [
     {
       "matches": [
